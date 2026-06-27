@@ -278,7 +278,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_0">
-        <pose>0 0 -0.0155 3.14159265359 0 -.45</pose>
+        <pose>0 0 0.0125 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -324,7 +324,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_0_visual">
-        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0241 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -339,7 +339,7 @@
         </material>
       </visual>
       <visual name="rotor_0_visual_motor_bell">
-        <pose>0 0 -.032 3.14159265359 0 0</pose>
+        <pose>0 0 -0.004 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -394,7 +394,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_1">
-        <pose>0 0 -0.0155 3.14159265359 0 -.45</pose>
+        <pose>0 0 0.0125 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -440,7 +440,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_1_visual">
-        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0241 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -455,7 +455,7 @@
         </material>
       </visual>
       <visual name="rotor_1_visual_motor_top">
-        <pose>0 0 -.032 3.14159265359 0 0</pose>
+        <pose>0 0 -0.004 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -510,7 +510,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_2">
-        <pose>0 0 -0.0155 3.14159265359 0 -.45</pose>
+        <pose>0 0 0.0125 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -556,7 +556,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_2_visual">
-        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0241 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -571,7 +571,7 @@
         </material>
       </visual>
       <visual name="rotor_2_visual_motor_top">
-        <pose>0 0 -.032 3.14159265359 0 0</pose>
+        <pose>0 0 -0.004 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -626,7 +626,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_3">
-        <pose>0 0 -0.0155 3.14159265359 0 -.45</pose>
+        <pose>0 0 0.0125 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -672,7 +672,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_3_visual">
-        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0241 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -687,7 +687,7 @@
         </material>
       </visual>
       <visual name="rotor_3_visual_motor_top">
-        <pose>0 0 -.032 3.14159265359 0 0</pose>
+        <pose>0 0 -0.004 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -732,3 +732,4 @@
     </joint>
   </model>
 </sdf>
+
