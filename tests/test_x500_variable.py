@@ -45,39 +45,33 @@ def test_motor_mass_and_thrust_points_follow_sliding_arms():
     base_link = links["base_link"]
 
     assert not base_link.findall("./visual[@name='5010_motor_base_0']")
-    assert not any(
+    assert any(
         visual.attrib["name"].startswith("ring_rotor_body_part")
         for visual in base_link.findall("visual")
     )
-
-    body_part_by_arm = [0, 1, 2, 3]
 
     for index in range(4):
         arm_name = f"arm_{index}"
         rotor_name = f"rotor_{index}"
         arm_link = links[arm_name]
         rotor_link = links[rotor_name]
-        body_part_index = body_part_by_arm[index]
 
         assert float(arm_link.findtext("./inertial/mass")) == 0.105
         assert arm_link.find(f"./visual[@name='5010_motor_base_{index}']") is not None
-        assert (
-            arm_link.find(
-                f"./visual[@name='ring_rotor_body_part_{body_part_index}_visual']"
-            )
-            is not None
+        assert not any(
+            visual.attrib["name"].startswith("ring_rotor_body_part")
+            for visual in arm_link.findall("visual")
         )
-        assert (
-            arm_link.find(
-                f"./collision[@name='ring_rotor_body_part_{body_part_index}_collision']"
-            )
-            is not None
+        assert not any(
+            collision.attrib["name"].startswith("ring_rotor_body_part")
+            for collision in arm_link.findall("collision")
         )
 
         arm_joint = joints[f"{arm_name}_joint"]
         assert arm_joint.findtext("parent") == "base_link"
         assert arm_joint.findtext("child") == arm_name
         assert arm_joint.attrib["type"] == "prismatic"
+        assert float(arm_joint.findtext("./axis/limit/lower")) == MIN_EXTENSION_M
         assert float(arm_joint.findtext("./axis/limit/upper")) == MAX_EXTENSION_M
 
         assert rotor_link.find("pose").attrib["relative_to"] == arm_name
@@ -118,7 +112,7 @@ def test_moving_motor_mass_increases_vehicle_inertia_when_arms_extend():
 
         return inertia
 
-    assert moving_mass_yaw_inertia(0.12) > moving_mass_yaw_inertia(-0.08)
+    assert moving_mass_yaw_inertia(0.20) > moving_mass_yaw_inertia(0.0)
 
 
 def test_thrust_links_move_with_rotors_and_lift_coefficient_is_constant():
@@ -192,3 +186,31 @@ def test_initial_arm_extension_matches_reference_wheelbase():
     diagonal_m = 2.0 * math.hypot(x, y)
 
     assert math.isclose(diagonal_m, 0.6105, abs_tol=1e-6)
+
+
+def test_minimum_arm_extension_matches_initial_reference_wheelbase():
+    x, y = rotor_positions(MIN_EXTENSION_M)[0]
+    diagonal_m = 2.0 * math.hypot(x, y)
+
+    assert math.isclose(diagonal_m, 0.6105, abs_tol=1e-6)
+
+
+def test_ring_rotor_body_part_pose_table_is_fixed():
+    base_model = parse_model(BASE_MODEL)
+    base_link = links_by_name(base_model)["base_link"]
+    expected_poses = {
+        "ring_rotor_body_part_0_visual": "0.234995655 -0.052408235 -0.020 1.57079632679 0 3.14159265359",
+        "ring_rotor_body_part_1_visual": "0.052408235 0.234995655 -0.020 1.57079632679 0 -1.57079632679",
+        "ring_rotor_body_part_2_visual": "-0.234995655 0.052408235 -0.020 1.57079632679 0 0",
+        "ring_rotor_body_part_3_visual": "-0.052408235 -0.234995655 -0.020 1.57079632679 0 1.57079632679",
+    }
+
+    for visual_name, expected_pose in expected_poses.items():
+        visual = base_link.find(f"./visual[@name='{visual_name}']")
+        collision_name = visual_name.replace("_visual", "_collision")
+        collision = base_link.find(f"./collision[@name='{collision_name}']")
+
+        assert visual is not None
+        assert collision is not None
+        assert " ".join(visual.findtext("pose").split()) == expected_pose
+        assert " ".join(collision.findtext("pose").split()) == expected_pose
