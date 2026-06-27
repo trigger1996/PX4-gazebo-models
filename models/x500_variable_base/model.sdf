@@ -151,7 +151,7 @@
       </sensor>
     </link>
     <link name="arm_0">
-      <pose>0.27241288745211727 -0.27241288745211727 0.06 0 0 0</pose>
+      <pose>0.21584434495719362 -0.21584434495719362 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -162,7 +162,7 @@
         </inertia>
       </inertial>
       <visual name="ring_rotor_body_part_0_visual">
-        <pose>-0.037417232452 0.220004652452 -0.080 1.57079632679 0 3.14159265359</pose>
+        <pose>0.019151310083 0.163436109917 -0.080 1.57079632679 0 3.14159265359</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -171,7 +171,7 @@
         </geometry>
       </visual>
       <collision name="ring_rotor_body_part_0_collision">
-        <pose>-0.037417232452 0.220004652452 -0.080 1.57079632679 0 3.14159265359</pose>
+        <pose>0.019151310083 0.163436109917 -0.080 1.57079632679 0 3.14159265359</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -191,7 +191,7 @@
         </surface>
       </collision>
       <visual name="5010_motor_base_0">
-        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
+        <pose>0 0 -.058 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -227,7 +227,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_0">0 0 -0.04 0 0 0</pose>
+      <pose relative_to="arm_0">0 0 -0.03 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -296,7 +296,7 @@
       </axis>
     </joint>
     <link name="arm_1">
-      <pose>-0.27241288745211727 0.27241288745211727 0.06 0 0 0</pose>
+      <pose>-0.21584434495719362 0.21584434495719362 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -306,8 +306,8 @@
           <izz>3.225e-05</izz>
         </inertia>
       </inertial>
-      <visual name="ring_rotor_body_part_2_visual">
-        <pose>0.037417232452 -0.220004652452 -0.080 1.57079632679 0 0</pose>
+      <visual name="ring_rotor_body_part_1_visual">
+        <pose>-0.019151310083 -0.163436109917 -0.080 1.57079632679 0 -1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -315,8 +315,8 @@
           </mesh>
         </geometry>
       </visual>
-      <collision name="ring_rotor_body_part_2_collision">
-        <pose>0.037417232452 -0.220004652452 -0.080 1.57079632679 0 0</pose>
+      <collision name="ring_rotor_body_part_1_collision">
+        <pose>-0.019151310083 -0.163436109917 -0.080 1.57079632679 0 -1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -336,7 +336,7 @@
         </surface>
       </collision>
       <visual name="5010_motor_base_1">
-        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
+        <pose>0 0 -.058 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -372,7 +372,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_1">0 0 -0.04 0 0 0</pose>
+      <pose relative_to="arm_1">0 0 -0.03 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -441,7 +441,7 @@
       </axis>
     </joint>
     <link name="arm_2">
-      <pose>0.27241288745211727 0.27241288745211727 0.06 0 0 0</pose>
+      <pose>0.21584434495719362 0.21584434495719362 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -451,8 +451,8 @@
           <izz>3.225e-05</izz>
         </inertia>
       </inertial>
-      <visual name="ring_rotor_body_part_1_visual">
-        <pose>-0.220004652452 -0.037417232452 -0.080 1.57079632679 0 -1.57079632679</pose>
+      <visual name="ring_rotor_body_part_2_visual">
+        <pose>-0.163436109917 0.019151310083 -0.080 1.57079632679 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -460,8 +460,8 @@
           </mesh>
         </geometry>
       </visual>
-      <collision name="ring_rotor_body_part_1_collision">
-        <pose>-0.220004652452 -0.037417232452 -0.080 1.57079632679 0 -1.57079632679</pose>
+      <collision name="ring_rotor_body_part_2_collision">
+        <pose>-0.163436109917 0.019151310083 -0.080 1.57079632679 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -481,7 +481,7 @@
         </surface>
       </collision>
       <visual name="5010_motor_base_2">
-        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
+        <pose>0 0 -.058 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -517,7 +517,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_2">0 0 -0.04 0 0 0</pose>
+      <pose relative_to="arm_2">0 0 -0.03 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -586,7 +586,7 @@
       </axis>
     </joint>
     <link name="arm_3">
-      <pose>-0.27241288745211727 -0.27241288745211727 0.06 0 0 0</pose>
+      <pose>-0.21584434495719362 -0.21584434495719362 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -597,7 +597,7 @@
         </inertia>
       </inertial>
       <visual name="ring_rotor_body_part_3_visual">
-        <pose>0.220004652452 0.037417232452 -0.080 1.57079632679 0 1.57079632679</pose>
+        <pose>0.163436109917 -0.019151310083 -0.080 1.57079632679 0 1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -606,7 +606,7 @@
         </geometry>
       </visual>
       <collision name="ring_rotor_body_part_3_collision">
-        <pose>0.220004652452 0.037417232452 -0.080 1.57079632679 0 1.57079632679</pose>
+        <pose>0.163436109917 -0.019151310083 -0.080 1.57079632679 0 1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -626,7 +626,7 @@
         </surface>
       </collision>
       <visual name="5010_motor_base_3">
-        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
+        <pose>0 0 -.058 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -662,7 +662,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_3">0 0 -0.04 0 0 0</pose>
+      <pose relative_to="arm_3">0 0 -0.03 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>

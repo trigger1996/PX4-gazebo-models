@@ -50,7 +50,7 @@ def test_motor_mass_and_thrust_points_follow_sliding_arms():
         for visual in base_link.findall("visual")
     )
 
-    body_part_by_arm = [0, 2, 1, 3]
+    body_part_by_arm = [0, 1, 2, 3]
 
     for index in range(4):
         arm_name = f"arm_{index}"
@@ -187,8 +187,8 @@ def test_px4_control_allocation_inverts_gazebo_lateral_axis():
         assert math.isclose(ca_y, -gazebo_y, abs_tol=1e-6)
 
 
-def test_minimum_arm_extension_matches_reference_wheelbase():
-    x, y = rotor_positions(MIN_EXTENSION_M)[0]
+def test_initial_arm_extension_matches_reference_wheelbase():
+    x, y = rotor_positions(0.0)[0]
     diagonal_m = 2.0 * math.hypot(x, y)
 
     assert math.isclose(diagonal_m, 0.6105, abs_tol=1e-6)
