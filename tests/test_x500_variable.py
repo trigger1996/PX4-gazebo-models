@@ -14,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 from set_x500_variable_arm_length import (
     BASE_COORDINATE_M,
+    MIN_EXTENSION_M,
     px4_control_allocation_positions,
     rotor_positions,
 )
@@ -163,3 +164,10 @@ def test_px4_control_allocation_inverts_gazebo_lateral_axis():
     for (gazebo_x, gazebo_y), (ca_x, ca_y) in zip(gazebo_positions, ca_positions):
         assert math.isclose(ca_x, gazebo_x, abs_tol=1e-6)
         assert math.isclose(ca_y, -gazebo_y, abs_tol=1e-6)
+
+
+def test_minimum_arm_extension_matches_reference_wheelbase():
+    x, y = rotor_positions(MIN_EXTENSION_M)[0]
+    diagonal_m = 2.0 * math.hypot(x, y)
+
+    assert math.isclose(diagonal_m, 0.6105, abs_tol=1e-6)

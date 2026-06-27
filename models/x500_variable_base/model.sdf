@@ -18,12 +18,39 @@
       </inertial>
       <gravity>true</gravity>
       <velocity_decay/>
-      <visual name="base_link_visual">
-        <pose>0 0 .025 0 0 3.141592654</pose>
+      <visual name="ring_rotor_body_part_0_visual">
+        <pose>0 0 -0.020 1.57079632679 0 0</pose>
         <geometry>
           <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://x500_base/meshes/NXP-HGD-CF.dae</uri>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ring_rotor_body_part_1_visual">
+        <pose>0 0 -0.020 1.57079632679 0 1.57079632679</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ring_rotor_body_part_2_visual">
+        <pose>0 0 -0.020 1.57079632679 0 3.14159265359</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ring_rotor_body_part_3_visual">
+        <pose>0 0 -0.020 1.57079632679 0 -1.57079632679</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
           </mesh>
         </geometry>
       </visual>
@@ -255,7 +282,7 @@
       </sensor>
     </link>
     <link name="arm_0">
-      <pose>0.174 -0.174 0.06 0 0 0</pose>
+      <pose>0.27241288745211727 -0.27241288745211727 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -371,7 +398,7 @@
       </axis>
     </joint>
     <link name="arm_1">
-      <pose>-0.174 0.174 0.06 0 0 0</pose>
+      <pose>-0.27241288745211727 0.27241288745211727 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -487,7 +514,7 @@
       </axis>
     </joint>
     <link name="arm_2">
-      <pose>0.174 0.174 0.06 0 0 0</pose>
+      <pose>0.27241288745211727 0.27241288745211727 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
@@ -603,7 +630,7 @@
       </axis>
     </joint>
     <link name="arm_3">
-      <pose>-0.174 -0.174 0.06 0 0 0</pose>
+      <pose>-0.27241288745211727 -0.27241288745211727 0.06 0 0 0</pose>
       <inertial>
         <!-- Motor stator and sliding carrier mass move with the arm. -->
         <mass>0.105</mass>
