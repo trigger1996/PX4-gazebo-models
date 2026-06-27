@@ -45,9 +45,13 @@ def test_motor_mass_and_thrust_points_follow_sliding_arms():
     base_link = links["base_link"]
 
     assert not base_link.findall("./visual[@name='5010_motor_base_0']")
-    assert any(
+    assert not any(
         visual.attrib["name"].startswith("ring_rotor_body_part")
         for visual in base_link.findall("visual")
+    )
+    assert not any(
+        collision.attrib["name"].startswith("ring_rotor_body_part")
+        for collision in base_link.findall("collision")
     )
 
     for index in range(4):
@@ -112,7 +116,7 @@ def test_moving_motor_mass_increases_vehicle_inertia_when_arms_extend():
 
         return inertia
 
-    assert moving_mass_yaw_inertia(0.20) > moving_mass_yaw_inertia(0.0)
+    assert moving_mass_yaw_inertia(MAX_EXTENSION_M) > moving_mass_yaw_inertia(0.0)
 
 
 def test_thrust_links_move_with_rotors_and_lift_coefficient_is_constant():
@@ -197,20 +201,45 @@ def test_minimum_arm_extension_matches_initial_reference_wheelbase():
 
 def test_ring_rotor_body_part_pose_table_is_fixed():
     base_model = parse_model(BASE_MODEL)
-    base_link = links_by_name(base_model)["base_link"]
+    links = links_by_name(base_model)
+    joints = joints_by_name(base_model)
     expected_poses = {
-        "ring_rotor_body_part_0_visual": "0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359",
-        "ring_rotor_body_part_1_visual": "0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679",
-        "ring_rotor_body_part_2_visual": "-0.234995655 0.052408235 0.020 1.57079632679 0 0",
-        "ring_rotor_body_part_3_visual": "-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679",
+        0: (
+            "arm_0_joint",
+            "0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359",
+        ),
+        1: (
+            "arm_2_joint",
+            "0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679",
+        ),
+        2: (
+            "arm_1_joint",
+            "-0.234995655 0.052408235 0.020 1.57079632679 0 0",
+        ),
+        3: (
+            "arm_3_joint",
+            "-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679",
+        ),
     }
 
-    for visual_name, expected_pose in expected_poses.items():
-        visual = base_link.find(f"./visual[@name='{visual_name}']")
+    for index, (matching_arm_joint_name, expected_pose) in expected_poses.items():
+        link_name = f"ring_rotor_body_part_{index}"
+        body_link = links[link_name]
+        visual_name = f"ring_rotor_body_part_{index}_visual"
         collision_name = visual_name.replace("_visual", "_collision")
-        collision = base_link.find(f"./collision[@name='{collision_name}']")
+        visual = body_link.find(f"./visual[@name='{visual_name}']")
+        collision = body_link.find(f"./collision[@name='{collision_name}']")
+        body_joint = joints[f"{link_name}_joint"]
+        matching_arm_joint = joints[matching_arm_joint_name]
 
+        assert " ".join(body_link.findtext("pose").split()) == expected_pose
         assert visual is not None
         assert collision is not None
-        assert " ".join(visual.findtext("pose").split()) == expected_pose
-        assert " ".join(collision.findtext("pose").split()) == expected_pose
+        assert " ".join(visual.findtext("pose").split()) == "0 0 0 0 0 0"
+        assert " ".join(collision.findtext("pose").split()) == "0 0 0 0 0 0"
+        assert body_joint.findtext("parent") == "base_link"
+        assert body_joint.findtext("child") == link_name
+        assert body_joint.attrib["type"] == "prismatic"
+        assert body_joint.findtext("./axis/xyz") == matching_arm_joint.findtext("./axis/xyz")
+        assert float(body_joint.findtext("./axis/limit/lower")) == MIN_EXTENSION_M
+        assert float(body_joint.findtext("./axis/limit/upper")) == MAX_EXTENSION_M

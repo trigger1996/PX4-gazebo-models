@@ -18,42 +18,6 @@
       </inertial>
       <gravity>true</gravity>
       <velocity_decay/>
-      <visual name="ring_rotor_body_part_0_visual">
-        <pose>0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name="ring_rotor_body_part_1_visual">
-        <pose>0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name="ring_rotor_body_part_2_visual">
-        <pose>-0.234995655 0.052408235 0.020 1.57079632679 0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name="ring_rotor_body_part_3_visual">
-        <pose>-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
       <visual name="NXP_FMUK66_FRONT">
         <pose>0.047 .001 .043 1 0 1.57</pose>
         <cast_shadows>false</cast_shadows>
@@ -111,86 +75,6 @@
           </pbr>
         </material>
       </visual>
-      <collision name="ring_rotor_body_part_0_collision">
-        <pose>0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-        <surface>
-          <contact>
-            <ode>
-              <min_depth>0.001</min_depth>
-              <max_vel>0</max_vel>
-            </ode>
-          </contact>
-          <friction>
-            <ode/>
-          </friction>
-        </surface>
-      </collision>
-      <collision name="ring_rotor_body_part_1_collision">
-        <pose>0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-        <surface>
-          <contact>
-            <ode>
-              <min_depth>0.001</min_depth>
-              <max_vel>0</max_vel>
-            </ode>
-          </contact>
-          <friction>
-            <ode/>
-          </friction>
-        </surface>
-      </collision>
-      <collision name="ring_rotor_body_part_2_collision">
-        <pose>-0.234995655 0.052408235 0.020 1.57079632679 0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-        <surface>
-          <contact>
-            <ode>
-              <min_depth>0.001</min_depth>
-              <max_vel>0</max_vel>
-            </ode>
-          </contact>
-          <friction>
-            <ode/>
-          </friction>
-        </surface>
-      </collision>
-      <collision name="ring_rotor_body_part_3_collision">
-        <pose>-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-        <surface>
-          <contact>
-            <ode>
-              <min_depth>0.001</min_depth>
-              <max_vel>0</max_vel>
-            </ode>
-          </contact>
-          <friction>
-            <ode/>
-          </friction>
-        </surface>
-      </collision>
       <sensor name="air_pressure_sensor" type="air_pressure">
         <always_on>1</always_on>
         <update_rate>50</update_rate>
@@ -266,6 +150,258 @@
         <update_rate>30</update_rate>
       </sensor>
     </link>
+    <link name="ring_rotor_body_part_0">
+      <pose>0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-06</ixx>
+          <iyy>1e-06</iyy>
+          <izz>1e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="ring_rotor_body_part_0_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="ring_rotor_body_part_0_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="ring_rotor_body_part_0_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>ring_rotor_body_part_0</child>
+      <axis>
+        <xyz>0.7071067812 -0.7071067812 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.15</upper>
+          <effort>100</effort>
+          <velocity>0.20</velocity>
+        </limit>
+        <dynamics>
+          <damping>5</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>ring_rotor_body_part_0_joint</joint_name>
+      <sub_topic>ring_rotor_body_part_0</sub_topic>
+      <p_gain>500</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>25</d_gain>
+    </plugin>
+    <link name="ring_rotor_body_part_1">
+      <pose>0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-06</ixx>
+          <iyy>1e-06</iyy>
+          <izz>1e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="ring_rotor_body_part_1_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="ring_rotor_body_part_1_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="ring_rotor_body_part_1_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>ring_rotor_body_part_1</child>
+      <axis>
+        <xyz>0.7071067812 0.7071067812 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.15</upper>
+          <effort>100</effort>
+          <velocity>0.20</velocity>
+        </limit>
+        <dynamics>
+          <damping>5</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>ring_rotor_body_part_1_joint</joint_name>
+      <sub_topic>ring_rotor_body_part_1</sub_topic>
+      <p_gain>500</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>25</d_gain>
+    </plugin>
+    <link name="ring_rotor_body_part_2">
+      <pose>-0.234995655 0.052408235 0.020 1.57079632679 0 0</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-06</ixx>
+          <iyy>1e-06</iyy>
+          <izz>1e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="ring_rotor_body_part_2_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="ring_rotor_body_part_2_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="ring_rotor_body_part_2_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>ring_rotor_body_part_2</child>
+      <axis>
+        <xyz>-0.7071067812 0.7071067812 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.15</upper>
+          <effort>100</effort>
+          <velocity>0.20</velocity>
+        </limit>
+        <dynamics>
+          <damping>5</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>ring_rotor_body_part_2_joint</joint_name>
+      <sub_topic>ring_rotor_body_part_2</sub_topic>
+      <p_gain>500</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>25</d_gain>
+    </plugin>
+    <link name="ring_rotor_body_part_3">
+      <pose>-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-06</ixx>
+          <iyy>1e-06</iyy>
+          <izz>1e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="ring_rotor_body_part_3_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="ring_rotor_body_part_3_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="ring_rotor_body_part_3_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>ring_rotor_body_part_3</child>
+      <axis>
+        <xyz>-0.7071067812 -0.7071067812 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.15</upper>
+          <effort>100</effort>
+          <velocity>0.20</velocity>
+        </limit>
+        <dynamics>
+          <damping>5</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>ring_rotor_body_part_3_joint</joint_name>
+      <sub_topic>ring_rotor_body_part_3</sub_topic>
+      <p_gain>500</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>25</d_gain>
+    </plugin>
     <link name="arm_0">
       <pose>0.21584434495719362 -0.21584434495719362 0.06 0 0 0</pose>
       <inertial>
@@ -294,7 +430,7 @@
         <xyz>0.7071067812 -0.7071067812 0</xyz>
         <limit>
           <lower>0</lower>
-          <upper>0.20</upper>
+          <upper>0.15</upper>
           <effort>100</effort>
           <velocity>0.20</velocity>
         </limit>
@@ -410,7 +546,7 @@
         <xyz>-0.7071067812 0.7071067812 0</xyz>
         <limit>
           <lower>0</lower>
-          <upper>0.20</upper>
+          <upper>0.15</upper>
           <effort>100</effort>
           <velocity>0.20</velocity>
         </limit>
@@ -526,7 +662,7 @@
         <xyz>0.7071067812 0.7071067812 0</xyz>
         <limit>
           <lower>0</lower>
-          <upper>0.20</upper>
+          <upper>0.15</upper>
           <effort>100</effort>
           <velocity>0.20</velocity>
         </limit>
@@ -642,7 +778,7 @@
         <xyz>-0.7071067812 -0.7071067812 0</xyz>
         <limit>
           <lower>0</lower>
-          <upper>0.20</upper>
+          <upper>0.15</upper>
           <effort>100</effort>
           <velocity>0.20</velocity>
         </limit>
@@ -732,4 +868,3 @@
     </joint>
   </model>
 </sdf>
-

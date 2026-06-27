@@ -11,18 +11,23 @@ from pymavlink import mavutil
 
 BASE_COORDINATE_M = 0.21584434495719362
 MIN_EXTENSION_M = 0.0
-MAX_EXTENSION_M = 0.20
+MAX_EXTENSION_M = 0.15
 SQRT_HALF = math.sqrt(0.5)
 
 
 def publish_joint_positions(model_name: str, extension_m: float) -> None:
-    for index in range(4):
+    joint_topics = [
+        *(f"arm_{index}" for index in range(4)),
+        *(f"ring_rotor_body_part_{index}" for index in range(4)),
+    ]
+
+    for topic in joint_topics:
         subprocess.run(
             [
                 "gz",
                 "topic",
                 "-t",
-                f"/model/{model_name}/arm_{index}",
+                f"/model/{model_name}/{topic}",
                 "-m",
                 "gz.msgs.Double",
                 "-p",

@@ -18,7 +18,7 @@ from set_x500_variable_arm_length import (
 )
 
 
-DEFAULT_SEQUENCE = (-0.05, 0.10, 0.0)
+DEFAULT_SEQUENCE = (0.0, 0.075, 0.15, 0.0)
 
 
 class Color:
@@ -233,7 +233,7 @@ def main() -> None:
         type=float,
         nargs="*",
         default=None,
-        help="Extension values in meters. Defaults to -0.05 0.10 0.0.",
+        help="Extension values in meters. Defaults to 0.0 0.075 0.15 0.0.",
     )
     parser.add_argument(
         "--gazebo-only",
