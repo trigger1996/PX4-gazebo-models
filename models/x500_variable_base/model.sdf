@@ -19,24 +19,6 @@
       <gravity>true</gravity>
       <velocity_decay/>
       <visual name="ring_rotor_body_part_0_visual">
-        <pose>0 0 -0.020 1.57079632679 0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name="ring_rotor_body_part_1_visual">
-        <pose>0 0 -0.020 1.57079632679 0 1.57079632679</pose>
-        <geometry>
-          <mesh>
-            <scale>0.001 0.001 0.001</scale>
-            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name="ring_rotor_body_part_2_visual">
         <pose>0 0 -0.020 1.57079632679 0 3.14159265359</pose>
         <geometry>
           <mesh>
@@ -45,8 +27,26 @@
           </mesh>
         </geometry>
       </visual>
-      <visual name="ring_rotor_body_part_3_visual">
+      <visual name="ring_rotor_body_part_1_visual">
         <pose>0 0 -0.020 1.57079632679 0 -1.57079632679</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ring_rotor_body_part_2_visual">
+        <pose>0 0 -0.020 1.57079632679 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="ring_rotor_body_part_3_visual">
+        <pose>0 0 -0.020 1.57079632679 0 1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -293,7 +293,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_0">
-        <pose>0 0 -.028 0 0 -.45</pose>
+        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -329,7 +329,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_0">0 0 0 0 0 0</pose>
+      <pose relative_to="arm_0">0 0 -0.04 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -354,7 +354,7 @@
         </material>
       </visual>
       <visual name="rotor_0_visual_motor_bell">
-        <pose>0 0 -.032 0 0 0</pose>
+        <pose>0 0 -.032 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -409,7 +409,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_1">
-        <pose>0 0 -.028 0 0 -.45</pose>
+        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -445,7 +445,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_1">0 0 0 0 0 0</pose>
+      <pose relative_to="arm_1">0 0 -0.04 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -470,7 +470,7 @@
         </material>
       </visual>
       <visual name="rotor_1_visual_motor_top">
-        <pose>0 0 -.032 0 0 0</pose>
+        <pose>0 0 -.032 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -525,7 +525,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_2">
-        <pose>0 0 -.028 0 0 -.45</pose>
+        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -561,7 +561,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_2">0 0 0 0 0 0</pose>
+      <pose relative_to="arm_2">0 0 -0.04 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -586,7 +586,7 @@
         </material>
       </visual>
       <visual name="rotor_2_visual_motor_top">
-        <pose>0 0 -.032 0 0 0</pose>
+        <pose>0 0 -.032 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -641,7 +641,7 @@
         </inertia>
       </inertial>
       <visual name="5010_motor_base_3">
-        <pose>0 0 -.028 0 0 -.45</pose>
+        <pose>0 0 -.068 3.14159265359 0 -.45</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
@@ -677,7 +677,7 @@
       <gravity>true</gravity>
       <self_collide>false</self_collide>
       <velocity_decay/>
-      <pose relative_to="arm_3">0 0 0 0 0 0</pose>
+      <pose relative_to="arm_3">0 0 -0.04 0 0 0</pose>
       <inertial>
           <mass>0.007981404900826447</mass>
           <inertia>
@@ -702,7 +702,7 @@
         </material>
       </visual>
       <visual name="rotor_3_visual_motor_top">
-        <pose>0 0 -.032 0 0 0</pose>
+        <pose>0 0 -.032 3.14159265359 0 0</pose>
         <geometry>
           <mesh>
             <scale>1 1 1</scale>
