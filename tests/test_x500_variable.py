@@ -14,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 from set_x500_variable_arm_length import (
     BASE_COORDINATE_M,
+    MAX_EXTENSION_M,
     MIN_EXTENSION_M,
     px4_control_allocation_positions,
     rotor_positions,
@@ -44,20 +45,40 @@ def test_motor_mass_and_thrust_points_follow_sliding_arms():
     base_link = links["base_link"]
 
     assert not base_link.findall("./visual[@name='5010_motor_base_0']")
+    assert not any(
+        visual.attrib["name"].startswith("ring_rotor_body_part")
+        for visual in base_link.findall("visual")
+    )
+
+    body_part_by_arm = [0, 2, 1, 3]
 
     for index in range(4):
         arm_name = f"arm_{index}"
         rotor_name = f"rotor_{index}"
         arm_link = links[arm_name]
         rotor_link = links[rotor_name]
+        body_part_index = body_part_by_arm[index]
 
         assert float(arm_link.findtext("./inertial/mass")) == 0.105
         assert arm_link.find(f"./visual[@name='5010_motor_base_{index}']") is not None
+        assert (
+            arm_link.find(
+                f"./visual[@name='ring_rotor_body_part_{body_part_index}_visual']"
+            )
+            is not None
+        )
+        assert (
+            arm_link.find(
+                f"./collision[@name='ring_rotor_body_part_{body_part_index}_collision']"
+            )
+            is not None
+        )
 
         arm_joint = joints[f"{arm_name}_joint"]
         assert arm_joint.findtext("parent") == "base_link"
         assert arm_joint.findtext("child") == arm_name
         assert arm_joint.attrib["type"] == "prismatic"
+        assert float(arm_joint.findtext("./axis/limit/upper")) == MAX_EXTENSION_M
 
         assert rotor_link.find("pose").attrib["relative_to"] == arm_name
         rotor_joint = joints[f"{rotor_name}_joint"]

@@ -11,7 +11,7 @@ from pymavlink import mavutil
 
 BASE_COORDINATE_M = 0.27241288745211727
 MIN_EXTENSION_M = -0.08
-MAX_EXTENSION_M = 0.12
+MAX_EXTENSION_M = 0.20
 SQRT_HALF = math.sqrt(0.5)
 
 
