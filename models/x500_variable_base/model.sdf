@@ -19,7 +19,7 @@
       <gravity>true</gravity>
       <velocity_decay/>
       <visual name="ring_rotor_body_part_0_visual">
-        <pose>0.234995655 -0.052408235 -0.020 1.57079632679 0 3.14159265359</pose>
+        <pose>0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -37,7 +37,7 @@
         </geometry>
       </visual>
       <visual name="ring_rotor_body_part_2_visual">
-        <pose>-0.234995655 0.052408235 -0.020 1.57079632679 0 0</pose>
+        <pose>-0.234995655 0.052408235 0.020 1.57079632679 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -46,7 +46,7 @@
         </geometry>
       </visual>
       <visual name="ring_rotor_body_part_3_visual">
-        <pose>-0.052408235 -0.234995655 -0.020 1.57079632679 0 1.57079632679</pose>
+        <pose>-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -112,7 +112,7 @@
         </material>
       </visual>
       <collision name="ring_rotor_body_part_0_collision">
-        <pose>0.234995655 -0.052408235 -0.020 1.57079632679 0 3.14159265359</pose>
+        <pose>0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -132,7 +132,7 @@
         </surface>
       </collision>
       <collision name="ring_rotor_body_part_1_collision">
-        <pose>0.052408235 0.234995655 -0.020 1.57079632679 0 -1.57079632679</pose>
+        <pose>0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -152,7 +152,7 @@
         </surface>
       </collision>
       <collision name="ring_rotor_body_part_2_collision">
-        <pose>-0.234995655 0.052408235 -0.020 1.57079632679 0 0</pose>
+        <pose>-0.234995655 0.052408235 0.020 1.57079632679 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>

@@ -199,10 +199,10 @@ def test_ring_rotor_body_part_pose_table_is_fixed():
     base_model = parse_model(BASE_MODEL)
     base_link = links_by_name(base_model)["base_link"]
     expected_poses = {
-        "ring_rotor_body_part_0_visual": "0.234995655 -0.052408235 -0.020 1.57079632679 0 3.14159265359",
+        "ring_rotor_body_part_0_visual": "0.234995655 -0.052408235 0.020 1.57079632679 0 3.14159265359",
         "ring_rotor_body_part_1_visual": "0.052408235 0.234995655 0.020 1.57079632679 0 -1.57079632679",
-        "ring_rotor_body_part_2_visual": "-0.234995655 0.052408235 -0.020 1.57079632679 0 0",
-        "ring_rotor_body_part_3_visual": "-0.052408235 -0.234995655 -0.020 1.57079632679 0 1.57079632679",
+        "ring_rotor_body_part_2_visual": "-0.234995655 0.052408235 0.020 1.57079632679 0 0",
+        "ring_rotor_body_part_3_visual": "-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679",
     }
 
     for visual_name, expected_pose in expected_poses.items():
@@ -213,10 +213,4 @@ def test_ring_rotor_body_part_pose_table_is_fixed():
         assert visual is not None
         assert collision is not None
         assert " ".join(visual.findtext("pose").split()) == expected_pose
-        expected_collision_pose = expected_pose
-        if collision_name == "ring_rotor_body_part_1_collision":
-            expected_collision_pose = "0.052408235 0.234995655 -0.020 1.57079632679 0 -1.57079632679"
-        if collision_name == "ring_rotor_body_part_3_collision":
-            expected_collision_pose = "-0.052408235 -0.234995655 0.020 1.57079632679 0 1.57079632679"
-
-        assert " ".join(collision.findtext("pose").split()) == expected_collision_pose
+        assert " ".join(collision.findtext("pose").split()) == expected_pose
