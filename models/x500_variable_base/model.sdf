@@ -19,7 +19,7 @@
       <gravity>true</gravity>
       <velocity_decay/>
       <visual name="ring_rotor_body_part_0_visual">
-        <pose>0 0 -0.020 1.57079632679 0 3.14159265359</pose>
+        <pose>0.284797180176 -0.386699645996 -0.020 1.57079632679 0 3.14159265359</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -28,7 +28,7 @@
         </geometry>
       </visual>
       <visual name="ring_rotor_body_part_1_visual">
-        <pose>0 0 -0.020 1.57079632679 0 -1.57079632679</pose>
+        <pose>0.386699645996 0.284797180176 -0.020 1.57079632679 0 -1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -37,7 +37,7 @@
         </geometry>
       </visual>
       <visual name="ring_rotor_body_part_2_visual">
-        <pose>0 0 -0.020 1.57079632679 0 0</pose>
+        <pose>-0.284797180176 0.386699645996 -0.020 1.57079632679 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -46,7 +46,7 @@
         </geometry>
       </visual>
       <visual name="ring_rotor_body_part_3_visual">
-        <pose>0 0 -0.020 1.57079632679 0 1.57079632679</pose>
+        <pose>-0.386699645996 -0.284797180176 -0.020 1.57079632679 0 1.57079632679</pose>
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
@@ -111,12 +111,13 @@
           </pbr>
         </material>
       </visual>
-      <collision name="base_link_collision_0">
-        <pose>0 0 .007 0 0 0</pose>
+      <collision name="ring_rotor_body_part_0_collision">
+        <pose>0.284797180176 -0.386699645996 -0.020 1.57079632679 0 3.14159265359</pose>
         <geometry>
-          <box>
-            <size>0.35355339059327373 0.35355339059327373 0.05</size>
-          </box>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
         </geometry>
         <surface>
           <contact>
@@ -130,12 +131,13 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_link_collision_1">
-        <pose>0 -0.098 -.123 -0.35 0 0</pose>
+      <collision name="ring_rotor_body_part_1_collision">
+        <pose>0.386699645996 0.284797180176 -0.020 1.57079632679 0 -1.57079632679</pose>
         <geometry>
-          <box>
-            <size>0.015 0.015 0.21</size>
-          </box>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
         </geometry>
         <surface>
           <contact>
@@ -149,12 +151,13 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_link_collision_2">
-        <pose>0 0.098 -.123 0.35 0 0</pose>
+      <collision name="ring_rotor_body_part_2_collision">
+        <pose>-0.284797180176 0.386699645996 -0.020 1.57079632679 0 0</pose>
         <geometry>
-          <box>
-            <size>0.015 0.015 0.21</size>
-          </box>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
         </geometry>
         <surface>
           <contact>
@@ -168,31 +171,13 @@
           </friction>
         </surface>
       </collision>
-      <collision name="base_link_collision_3">
-        <pose>0 -0.132 -.2195 0 0 0</pose>
+      <collision name="ring_rotor_body_part_3_collision">
+        <pose>-0.386699645996 -0.284797180176 -0.020 1.57079632679 0 1.57079632679</pose>
         <geometry>
-          <box>
-            <size>0.25 0.015 0.015</size>
-          </box>
-        </geometry>
-        <surface>
-          <contact>
-            <ode>
-              <min_depth>0.001</min_depth>
-              <max_vel>0</max_vel>
-            </ode>
-          </contact>
-          <friction>
-            <ode/>
-          </friction>
-        </surface>
-      </collision>
-      <collision name="base_link_collision_4">
-        <pose>0 0.132 -.2195 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>0.25 0.015 0.015</size>
-          </box>
+          <mesh>
+            <scale>0.001 0.001 0.001</scale>
+            <uri>model://x500_variable_base/meshes/ring_rotor_body_part.STL</uri>
+          </mesh>
         </geometry>
         <surface>
           <contact>
@@ -339,7 +324,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_0_visual">
-        <pose>-0.01742 -0.11591 -0.01266909090909091 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -455,7 +440,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_1_visual">
-        <pose>-0.01742 -0.11591 -0.01266909090909091 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -571,7 +556,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_2_visual">
-        <pose>-0.01742 -0.11591 -0.01266909090909091 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
@@ -687,7 +672,7 @@
           </inertia>
         </inertial>
       <visual name="rotor_3_visual">
-        <pose>-0.01742 -0.11591 -0.01266909090909091 0 0 0</pose>
+        <pose>-0.01742 -0.11591 -0.0521 0 0 0</pose>
         <geometry>
           <mesh>
             <scale>0.67 0.67 0.67</scale>
